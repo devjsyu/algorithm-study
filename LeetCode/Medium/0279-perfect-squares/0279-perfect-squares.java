@@ -9,18 +9,18 @@ class Solution {
     public int numSquares(int n) {
         int[] dp = new int[n + 1]; // 1-indexed
 
+        int sqrt = (int) Math.sqrt(n);
         for (int i = 1; i <= n; i++) {
             dp[i] = i;
-        }
-
-        int sqrt = (int) Math.sqrt(n);
-        for (int i = 1; i <= sqrt; i++) {
-            dp[i * i] = 1;
-        }
-
-        for (int i = 1; i <= n; i++) {
-            for (int j = 0; j < i; j++) {
-                dp[i] = Math.min(dp[i], dp[i - j] + dp[j]);
+            for (int j = 1; j <= sqrt; j++) {
+                int perfectSquare = j * j;
+                if (i == perfectSquare) {
+                    dp[i] = 1;
+                } 
+                
+                if (i - perfectSquare > 0) {
+                    dp[i] = Math.min(dp[i], dp[i - perfectSquare] + 1);
+                }
             }
         }
 
