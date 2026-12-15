@@ -16,9 +16,7 @@ class Solution {
                 int perfectSquare = j * j;
                 if (i == perfectSquare) {
                     dp[i] = 1;
-                } 
-                
-                if (i - perfectSquare > 0) {
+                } else if (i - perfectSquare > 0) {
                     dp[i] = Math.min(dp[i], dp[i - perfectSquare] + 1);
                 }
             }
