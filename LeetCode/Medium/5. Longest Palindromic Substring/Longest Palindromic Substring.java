@@ -3,9 +3,6 @@ class Solution {
         int n = s.length();
 
         boolean[][] dp = new boolean[n][n];
-        for (int i = 0; i < n; i++) {
-            dp[i][i] = true;
-        }
 
         int max = 0;
         int start = 0;

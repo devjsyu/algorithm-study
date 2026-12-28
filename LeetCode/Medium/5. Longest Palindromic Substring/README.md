@@ -4,7 +4,7 @@
 
 ### 성능 요약
 
-메모리: 47.8 MB (Beats 6.36%), 시간: 110 ms (Beats 24.38%), 언어: Java
+메모리: 47.7 MB (Beats 7.22%), 시간: 102 ms (Beats 25.17%), 언어: Java
 
 ### 분류
 
@@ -12,6 +12,6 @@ Two Pointers, String, Dynamic Programming, Manacher
 
 ### 제출 일자
 
-2026년 12월 28일 21:37:18
+2026년 12월 28일 21:42:54
 
 > 출처: LeetCode, https://leetcode.com/
