@@ -2,42 +2,30 @@ class Solution {
     public String longestPalindrome(String s) {
         int n = s.length();
 
-        int[][] dp = new int[n][n];
-
+        boolean[][] dp = new boolean[n][n];
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (i == j) {
-                    dp[i][j] = 1;
-                } else {
-                    dp[i][j] = Integer.MIN_VALUE;
-                }                
-            }
+            dp[i][i] = true;
         }
 
-        int max = 1;
-        int targetI = 0;
-        int targetJ = 0;
+        int max = 0;
+        int start = 0;
+        int end = 0;
 
         for (int i = n - 2; i >= 0; i--) {
             for (int j = i + 1; j < n; j++) {
-                if (s.charAt(i) != s.charAt(j)) {
-                    continue;
-                }
-                
-                if (j - i == 1) {
-                    dp[i][j] = 2;
-                } else if (j - i > 1 && dp[i + 1][j - 1] > 0) {
-                    dp[i][j] = dp[i + 1][j - 1] + 2;
-                }
-                
-                if (dp[i][j] > max) {
-                    max = dp[i][j];
-                    targetI = i;
-                    targetJ = j;
+                if (s.charAt(i) == s.charAt(j) && (j - i < 3 || dp[i + 1][j - 1])) {
+                    dp[i][j] = true;
+
+                    int length = j - i;
+                    if (length > max) {
+                        max = length;
+                        start = i;
+                        end = j;
+                    }
                 }
             }
         }
 
-        return s.substring(targetI, targetJ + 1);
+        return s.substring(start, end + 1);
     }
 }
